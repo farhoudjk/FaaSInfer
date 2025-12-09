@@ -1,0 +1,610 @@
+{
+  "workload_type": "sharegpt",
+  "dataset_path": "examples/data/datasets/sample_sharegpt.json",
+  "requests_per_second": 2.0,
+  "total_requests": 100,
+  "sampling_strategy": "random",
+  "seed": 42,
+  "requests": [
+    {
+      "request_id": 0,
+      "timestamp": 0.23463404498842955,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 1,
+      "timestamp": 1.7396947604471902,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 2,
+      "timestamp": 2.398067607219915,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 3,
+      "timestamp": 2.8545388841078916,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 4,
+      "timestamp": 2.939351319339065,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 5,
+      "timestamp": 3.024149465296367,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 6,
+      "timestamp": 3.0540688496007076,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 7,
+      "timestamp": 4.059684281840678,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 8,
+      "timestamp": 4.51922535865431,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 9,
+      "timestamp": 5.134850389506606,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 10,
+      "timestamp": 5.145250043506175,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 11,
+      "timestamp": 6.897028781085331,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 12,
+      "timestamp": 7.790243552762669,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 13,
+      "timestamp": 7.909587365387142,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 14,
+      "timestamp": 8.009926859761974,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 15,
+      "timestamp": 8.111232571178101,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 16,
+      "timestamp": 8.29260943590834,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 17,
+      "timestamp": 8.664573351338767,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 18,
+      "timestamp": 8.947341884728935,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 19,
+      "timestamp": 9.119453381005906,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 20,
+      "timestamp": 9.592638817955805,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 21,
+      "timestamp": 9.667756082319475,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 22,
+      "timestamp": 9.840513838320676,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 23,
+      "timestamp": 10.0686524474311,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 24,
+      "timestamp": 10.373119791360988,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 25,
+      "timestamp": 11.142087796876444,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 26,
+      "timestamp": 11.25345572794079,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 27,
+      "timestamp": 11.614470305457353,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 28,
+      "timestamp": 12.063222666112233,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 29,
+      "timestamp": 12.087004590990437,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 30,
+      "timestamp": 12.554671101315243,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 31,
+      "timestamp": 12.64815172730395,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 32,
+      "timestamp": 12.681783692743602,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 33,
+      "timestamp": 14.168627589497067,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 34,
+      "timestamp": 15.853942760727653,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 35,
+      "timestamp": 16.680108547134093,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 36,
+      "timestamp": 16.861752477118472,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 37,
+      "timestamp": 16.913141134619725,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 38,
+      "timestamp": 17.489516516169054,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 39,
+      "timestamp": 17.779561937461754,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 40,
+      "timestamp": 17.844638054438978,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 41,
+      "timestamp": 18.186411668506054,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 42,
+      "timestamp": 18.203908529227792,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 43,
+      "timestamp": 19.404119972924306,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 44,
+      "timestamp": 19.553848861344648,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 45,
+      "timestamp": 20.096976760627136,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 46,
+      "timestamp": 20.283750051455947,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 47,
+      "timestamp": 20.65080549941056,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 48,
+      "timestamp": 21.04641739840146,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 49,
+      "timestamp": 21.148611698155413,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 50,
+      "timestamp": 22.895015264523526,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 51,
+      "timestamp": 23.641137953092596,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 52,
+      "timestamp": 25.043685162738388,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 53,
+      "timestamp": 26.169761161505487,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 54,
+      "timestamp": 26.625288367697124,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 55,
+      "timestamp": 27.900006057331826,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 56,
+      "timestamp": 27.946333786808385,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 57,
+      "timestamp": 28.05540113412402,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 58,
+      "timestamp": 28.078542116967434,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 59,
+      "timestamp": 28.275308160368976,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 60,
+      "timestamp": 28.521373306266085,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 61,
+      "timestamp": 28.6796535278705,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 62,
+      "timestamp": 29.561932460490965,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 63,
+      "timestamp": 29.7825459602559,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 64,
+      "timestamp": 29.947447380323023,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 65,
+      "timestamp": 30.338650921926895,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 66,
+      "timestamp": 30.41459999583721,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 67,
+      "timestamp": 31.224841793724575,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 68,
+      "timestamp": 31.26357972813023,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 69,
+      "timestamp": 33.43065289792389,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 70,
+      "timestamp": 34.170394786044646,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 71,
+      "timestamp": 34.28116450629759,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 72,
+      "timestamp": 34.28393321648556,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 73,
+      "timestamp": 35.12888160522862,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 74,
+      "timestamp": 35.74242955892214,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 75,
+      "timestamp": 36.39526101331614,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 76,
+      "timestamp": 37.132868276337895,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 77,
+      "timestamp": 37.171332909094794,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 78,
+      "timestamp": 37.39327924530291,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 79,
+      "timestamp": 37.45485429760513,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 80,
+      "timestamp": 38.44911908343424,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 81,
+      "timestamp": 38.93726967929043,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 82,
+      "timestamp": 39.13817907991608,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 83,
+      "timestamp": 39.17101311281847,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 84,
+      "timestamp": 39.357257288023646,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 85,
+      "timestamp": 39.55391439461571,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 86,
+      "timestamp": 40.20785228659458,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 87,
+      "timestamp": 40.71529696605759,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 88,
+      "timestamp": 41.80642292225835,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 89,
+      "timestamp": 42.1259559889465,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 90,
+      "timestamp": 42.18964218575425,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 91,
+      "timestamp": 42.81420535791255,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 92,
+      "timestamp": 43.52940173445098,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 93,
+      "timestamp": 43.94134548189389,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 94,
+      "timestamp": 44.67829046525457,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    },
+    {
+      "request_id": 95,
+      "timestamp": 45.01869783100971,
+      "prompt_length": 30,
+      "expected_tokens": 34
+    },
+    {
+      "request_id": 96,
+      "timestamp": 45.38853725039834,
+      "prompt_length": 56,
+      "expected_tokens": 100
+    },
+    {
+      "request_id": 97,
+      "timestamp": 45.66744434735256,
+      "prompt_length": 35,
+      "expected_tokens": 51
+    },
+    {
+      "request_id": 98,
+      "timestamp": 45.68031823434762,
+      "prompt_length": 46,
+      "expected_tokens": 65
+    },
+    {
+      "request_id": 99,
+      "timestamp": 45.737401951943546,
+      "prompt_length": 42,
+      "expected_tokens": 97
+    }
+  ]
+}

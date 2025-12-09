@@ -1,0 +1,100 @@
+# Workload Configuration for Fair Simulator Validation
+# This configuration drives both real inference testing and simulator validation
+
+# Workload Specification
+workload:
+  # Dataset type: sharegpt, gsm8k, or custom
+  type: "sharegpt"
+
+  # Dataset path (for sharegpt/gsm8k datasets)
+  dataset_path: "data/datasets/sharegpt.json"
+
+  # Load generation parameters
+  requests_per_second: 2.0
+  total_requests: 100
+  duration_seconds: null  # If set, overrides total_requests
+
+  # Request sampling (if dataset has more requests than needed)
+  sampling_strategy: "random"  # random, sequential, or stratified
+
+# Model Configuration
+model:
+  name: "meta-llama/Llama-2-7b-hf"
+  num_layers: 32
+  embedding_dim: 4096
+
+  # Token generation limits
+  max_prompt_tokens: 2048
+  max_decode_tokens: 512
+
+# Real Inference Configuration
+real_inference:
+  # Backend: vllm, tgi (text-generation-inference), or custom
+  backend: "vllm"
+
+  # API endpoint
+  endpoint: "http://localhost:8000"
+
+  # API-specific settings
+  api_key: null  # If required
+  timeout_seconds: 300
+
+  # Request retry settings
+  max_retries: 3
+  retry_delay_seconds: 1.0
+
+  # Sampling parameters
+  temperature: 1.0
+  top_p: 1.0
+
+# Simulator Configuration
+simulator:
+  # System configuration
+  system:
+    tensor_parallel: 1
+    pipeline_parallel: 1
+    batch_size: 1
+
+  # Deployment configuration
+  num_replicas: 4
+  cold_start_probability: 0.05
+
+  # Capacity planner settings
+  planner:
+    models_dir: "./trained_models"
+    use_mock: false  # Set to true if real planner not available
+
+# Output Configuration
+output:
+  # Base directory for all outputs
+  base_dir: "validation_results"
+
+  # Subdirectories
+  real_results_dir: "real_inference"
+  simulator_results_dir: "simulator"
+  comparison_dir: "comparison"
+
+  # Save detailed traces
+  save_traces: true
+  save_plots: true
+
+  # Result file formats
+  format: "csv"  # csv or parquet
+
+# Validation Settings
+validation:
+  # Metrics to compare
+  metrics:
+    - "e2e_latency"
+    - "ttft"
+    - "tpot"
+    - "throughput"
+
+  # Statistical tests
+  significance_level: 0.05  # For KS test
+
+  # Acceptable error thresholds (percentage)
+  thresholds:
+    p50_error_pct: 10.0
+    p95_error_pct: 15.0
+    mean_error_pct: 10.0

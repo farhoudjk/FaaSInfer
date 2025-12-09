@@ -1,0 +1,57 @@
+# Example configuration for GSM8K workload validation
+
+workload:
+  type: "gsm8k"
+  dataset_path: "data/datasets/gsm8k.json"
+  requests_per_second: 1.5
+  total_requests: 50
+  sampling_strategy: "random"
+
+model:
+  name: "meta-llama/Llama-2-7b-hf"
+  num_layers: 32
+  embedding_dim: 4096
+  max_prompt_tokens: 1024
+  max_decode_tokens: 256
+
+real_inference:
+  backend: "vllm"
+  endpoint: "http://localhost:8000"
+  api_key: null
+  timeout_seconds: 300
+  max_retries: 3
+  retry_delay_seconds: 1.0
+  temperature: 0.7
+  top_p: 0.9
+
+simulator:
+  system:
+    tensor_parallel: 1
+    pipeline_parallel: 1
+    batch_size: 1
+  num_replicas: 2
+  cold_start_probability: 0.05
+  planner:
+    models_dir: "./trained_models"
+    use_mock: false
+
+output:
+  base_dir: "validation_results"
+  real_results_dir: "real_inference"
+  simulator_results_dir: "simulator"
+  comparison_dir: "comparison"
+  save_traces: true
+  save_plots: true
+  format: "csv"
+
+validation:
+  metrics:
+    - "e2e_latency"
+    - "ttft"
+    - "tpot"
+    - "throughput"
+  significance_level: 0.05
+  thresholds:
+    p50_error_pct: 10.0
+    p95_error_pct: 15.0
+    mean_error_pct: 10.0

@@ -1,0 +1,129 @@
+# FaaSInfer Serverless System Validation Configuration
+# This config is for validating the full FaaSInfer system including:
+# - Multi-tier caching (GPU/DRAM/SSD/Remote)
+# - Request routing and scheduling
+# - Cold start handling
+# - Multi-tenant support
+
+# Workload Specification
+workload:
+  # Dataset type: sharegpt, gsm8k, or custom
+  type: "sharegpt"
+
+  # Dataset path
+  dataset_path: "examples/data/datasets/sample_sharegpt.json"
+
+  # Load generation parameters
+  requests_per_second: 2.0
+  total_requests: 100
+  duration_seconds: null  # If set, overrides total_requests
+
+  # Request sampling (if dataset has more requests than needed)
+  sampling_strategy: "random"  # random, sequential, or stratified
+
+# Model Configuration - Llama-2-7b
+model:
+  name: "meta-llama/Llama-2-7b-hf"
+  num_layers: 32
+  embedding_dim: 4096
+
+  # Token generation limits
+  max_prompt_tokens: 2048
+  max_decode_tokens: 512
+
+# Real FaaSInfer System Configuration
+real_inference:
+  # Backend: MUST be "faasinfer" for full system validation
+  backend: "faasinfer"
+
+  # FaaSInfer API Gateway endpoint
+  endpoint: "http://localhost:8000"
+
+  # Model ID (must match model_id in FaaSInfer quickstart)
+  # This is the internal ID, not the HuggingFace model name
+  model_id: "llama-2-7b"
+
+  # Tenant ID for multi-tenant isolation
+  tenant_id: "validation_test"
+
+  # API key (if JWT authentication enabled)
+  api_key: null
+
+  # Timeouts (FaaSInfer may have longer latencies due to cold starts)
+  timeout_seconds: 600  # Increased for cold starts from remote storage
+
+  # Request retry settings
+  max_retries: 3
+  retry_delay_seconds: 2.0
+
+  # Sampling parameters
+  temperature: 1.0
+  top_p: 1.0
+
+# Simulator Configuration
+simulator:
+  # System configuration (should match FaaSInfer deployment)
+  system:
+    tensor_parallel: 1
+    pipeline_parallel: 1
+    batch_size: 1
+
+  # Deployment configuration (should match FaaSInfer worker count)
+  num_replicas: 4
+  cold_start_probability: 0.05
+
+  # Capacity planner settings
+  planner:
+    models_dir: "./trained_models"
+    use_mock: false  # Set to true if real planner not available
+
+# Output Configuration
+output:
+  # Base directory for all outputs
+  base_dir: "validation_results"
+
+  # Subdirectories
+  real_results_dir: "real_faasinfer"
+  simulator_results_dir: "simulator"
+  comparison_dir: "comparison"
+
+  # Save detailed traces
+  save_traces: true
+  save_plots: true
+
+  # Result file formats
+  format: "csv"
+
+# Validation Settings
+validation:
+  # Metrics to compare
+  metrics:
+    - "e2e_latency"
+    - "ttft"
+    - "tpot"
+    - "throughput"
+
+  # Statistical tests
+  significance_level: 0.05
+
+  # Acceptable error thresholds (percentage)
+  # Note: FaaSInfer has additional overheads (routing, scheduling, caching)
+  # so thresholds may need to be more lenient than pure inference
+  thresholds:
+    p50_error_pct: 15.0  # More lenient for serverless overhead
+    p95_error_pct: 20.0
+    mean_error_pct: 15.0
+
+# FaaSInfer-Specific Analysis
+faasinfer_analysis:
+  # Analyze cold start impact
+  analyze_cold_starts: true
+
+  # Analyze storage tier distribution
+  analyze_storage_tiers: true
+
+  # Analyze routing overhead
+  analyze_routing_overhead: true
+
+  # Analyze per-worker performance
+  analyze_worker_distribution: true

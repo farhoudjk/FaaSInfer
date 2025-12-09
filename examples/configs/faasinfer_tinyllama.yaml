@@ -1,0 +1,66 @@
+# FaaSInfer Validation with TinyLlama (No HF auth required)
+# Quick testing configuration
+
+workload:
+  type: "sharegpt"
+  dataset_path: "data/datasets/sample_sharegpt.json"
+  requests_per_second: 2.0
+  total_requests: 10  # Small for quick testing
+  sampling_strategy: "sequential"
+
+# Model Configuration - TinyLlama
+model:
+  name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  num_layers: 22
+  embedding_dim: 2048
+  max_prompt_tokens: 2048
+  max_decode_tokens: 256
+
+real_inference:
+  backend: "faasinfer"
+  endpoint: "http://localhost:8000"
+  model_id: "tinyllama-1.1b"
+  tenant_id: "validation_test"
+  api_key: null
+  timeout_seconds: 300
+  max_retries: 3
+  retry_delay_seconds: 1.0
+  temperature: 1.0
+  top_p: 1.0
+
+simulator:
+  system:
+    tensor_parallel: 1
+    pipeline_parallel: 1
+    batch_size: 1
+  num_replicas: 2
+  cold_start_probability: 0.05
+  planner:
+    models_dir: "./trained_models"
+    use_mock: true  # Use mock for quick testing
+
+output:
+  base_dir: "validation_results"
+  real_results_dir: "real_faasinfer"
+  simulator_results_dir: "simulator"
+  comparison_dir: "comparison"
+  save_traces: true
+  save_plots: true
+  format: "csv"
+
+validation:
+  metrics:
+    - "e2e_latency"
+    - "ttft"
+    - "tpot"
+  significance_level: 0.05
+  thresholds:
+    p50_error_pct: 15.0
+    p95_error_pct: 20.0
+    mean_error_pct: 15.0
+
+faasinfer_analysis:
+  analyze_cold_starts: true
+  analyze_storage_tiers: true
+  analyze_routing_overhead: true
+  analyze_worker_distribution: true

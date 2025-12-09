@@ -1,0 +1,57 @@
+# Quick test configuration with sample data
+# Use this for testing the framework without real datasets
+
+workload:
+  type: "sharegpt"
+  dataset_path: "data/datasets/sample_sharegpt.json"
+  requests_per_second: 0.5  # Low rate for testing
+  total_requests: 5  # Small sample
+  sampling_strategy: "sequential"
+
+model:
+  name: "meta-llama/Llama-2-7b-hf"
+  num_layers: 32
+  embedding_dim: 4096
+  max_prompt_tokens: 512
+  max_decode_tokens: 128
+
+real_inference:
+  backend: "vllm"
+  endpoint: "http://localhost:8000"
+  api_key: null
+  timeout_seconds: 120
+  max_retries: 2
+  retry_delay_seconds: 1.0
+  temperature: 1.0
+  top_p: 1.0
+
+simulator:
+  system:
+    tensor_parallel: 1
+    pipeline_parallel: 1
+    batch_size: 1
+  num_replicas: 2
+  cold_start_probability: 0.05
+  planner:
+    models_dir: "./trained_models"
+    use_mock: true  # Use mock for quick testing
+
+output:
+  base_dir: "validation_results"
+  real_results_dir: "real_inference"
+  simulator_results_dir: "simulator"
+  comparison_dir: "comparison"
+  save_traces: true
+  save_plots: true
+  format: "csv"
+
+validation:
+  metrics:
+    - "e2e_latency"
+    - "ttft"
+    - "tpot"
+  significance_level: 0.05
+  thresholds:
+    p50_error_pct: 20.0  # More lenient for small sample
+    p95_error_pct: 30.0
+    mean_error_pct: 20.0

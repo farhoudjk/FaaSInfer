@@ -1,0 +1,57 @@
+# Example configuration for high-load stress testing
+
+workload:
+  type: "sharegpt"
+  dataset_path: "data/datasets/sharegpt.json"
+  requests_per_second: 10.0  # High load
+  total_requests: 500
+  sampling_strategy: "stratified"
+
+model:
+  name: "meta-llama/Llama-2-13b-hf"
+  num_layers: 40
+  embedding_dim: 5120
+  max_prompt_tokens: 2048
+  max_decode_tokens: 512
+
+real_inference:
+  backend: "vllm"
+  endpoint: "http://localhost:8000"
+  api_key: null
+  timeout_seconds: 600
+  max_retries: 5
+  retry_delay_seconds: 2.0
+  temperature: 1.0
+  top_p: 1.0
+
+simulator:
+  system:
+    tensor_parallel: 2
+    pipeline_parallel: 1
+    batch_size: 8
+  num_replicas: 8  # More replicas for high load
+  cold_start_probability: 0.1
+  planner:
+    models_dir: "./trained_models"
+    use_mock: false
+
+output:
+  base_dir: "validation_results"
+  real_results_dir: "real_inference"
+  simulator_results_dir: "simulator"
+  comparison_dir: "comparison"
+  save_traces: true
+  save_plots: true
+  format: "csv"
+
+validation:
+  metrics:
+    - "e2e_latency"
+    - "ttft"
+    - "tpot"
+    - "throughput"
+  significance_level: 0.05
+  thresholds:
+    p50_error_pct: 15.0  # More lenient for high load
+    p95_error_pct: 20.0
+    mean_error_pct: 15.0

@@ -1,0 +1,47 @@
+# ==========================================
+# FaaSInfer Capacity Planner Configuration
+# ==========================================
+
+model_config:
+  name: "Llama-2-13b"
+  layers: 40
+  hidden_dim: 5120
+  params_billions: 13
+  est_prefill_latency_ms: 25.0 
+  est_decode_latency_ms: 15.0
+
+# ------------------------------------------
+# 1. PARALLELISM KNOBS
+# ------------------------------------------
+parallelism:
+  valid_tp_sizes: [1, 2, 4]
+  min_tp: 1        
+  max_tp: 4
+  strategy: "explore_all"
+
+# ------------------------------------------
+# 2. WORKLOAD KNOBS
+# ------------------------------------------
+workload:
+  # Increased to stress test the new Capacity Logic
+  req_per_sec: 50.0
+  
+  arrival_pattern: "gamma" 
+  burstiness_cv: 2.0       
+  dataset_preset: "sharegpt"
+
+# ------------------------------------------
+# 3. PERFORMANCE GOALS (SLOs)
+# ------------------------------------------
+slos:
+  # Relaxed to 500ms to accommodate physical hardware limits
+  ttft_ms: 500.0
+  tpot_ms: 50.0
+  
+# ------------------------------------------
+# 4. HARDWARE SPECS
+# ------------------------------------------
+hardware:
+  gpu_type: "NVIDIA_H100"
+  cost_per_hour: 4.0
+  gpu_mem_gb: 80
